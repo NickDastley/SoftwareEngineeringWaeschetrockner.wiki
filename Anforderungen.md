@@ -1,5 +1,3 @@
-# Anforderungen – Trockenprogrammsteuerung
-
 Dieses Dokument beschreibt die funktionalen und nicht-funktionalen Anforderungen an die Software zur Steuerung von Trockenprogrammen in einem Wäschetrockner.
 
 ---
