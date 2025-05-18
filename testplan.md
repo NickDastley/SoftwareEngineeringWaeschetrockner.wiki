@@ -6,14 +6,14 @@ Dieser Testplan dokumentiert die vorgesehenen Tests zur Verifikation der funktio
 
 ## Übersicht
 
-| Test-ID | Requirement-ID | Titel                        | Testtyp     | Status     |
-|---------|------------------|------------------------------|-------------|------------|
-| TC-001  | REQ-001          | Test der Programmauswahl    | Funktional  | Offen      |
+| Test-ID | Requirement-ID | Titel                             | Testtyp     | Status     |
+|---------|------------------|---------------------------------|-------------|------------|
+| TC-001  | REQ-001          | Test der Programmauswahl        | Funktional  | Offen      |
 | TC-002  | REQ-002          | Start nur bei geschlossener Tür | Funktional  | Offen      |
-| TC-003  | REQ-003          | Überhitzungsschutztest       | Sicherheit  | Offen      |
-| TC-004  | REQ-004          | Anzeige der Restlaufzeit     | UI/Logik    | Offen      |
+| TC-003  | REQ-003          | Überhitzungsschutztest          | Sicherheit  | Offen      |
+| TC-004  | REQ-004          | Anzeige der Restlaufzeit        | UI/Logik    | Offen      |
 | TC-005  | REQ-005          | Dynamische Restzeitregelung über Feuchtesensor | Funktional | Offen |
-
+| TC-006  | REQ-006          | Programmabbruch durch Benutzer  | Funktional  | Offen      |
 ---
 
 ## Testfälle im Detail
@@ -59,6 +59,15 @@ Dieser Testplan dokumentiert die vorgesehenen Tests zur Verifikation der funktio
 **Beschreibung:** Prüft, ob das Programm die Laufzeit an die gemessene Restfeuchte anpasst.  
 **Testmethode:** Sensorwerte simulieren mit variierender Feuchte  
 **Erwartetes Ergebnis:** Laufzeit wird dynamisch verkürzt oder verlängert  
+**Status:** Offen
+
+---
+
+### TC-006: Programmabbruch durch Benutzer
+**Requirement:** REQ-006  
+**Beschreibung:** Testet, ob der Benutzer ein laufendes Trockenprogramm manuell abbrechen kann und das System daraufhin in einen sicheren Zustand übergeht.  
+**Testmethode:** Manueller Abbruch während des Betriebs über die UI  
+**Erwartetes Ergebnis:** Das Programm stoppt sofort, die Anzeige wechselt auf "Abbruch" und zeigt ggf. Restfeuchte oder Abschlussmeldung an.  
 **Status:** Offen
 
 ---
