@@ -1,6 +1,6 @@
 # Projekt: Trockenprogrammsteuerung – Wäschetrockner
 
-Willkommen im offiziellen Projekt-Wiki zur Trockenprogrammsteuerung für einen Wäschetrockner. Dieses Wiki dokumentiert alle relevanten Phasen und Artefakte des Software Engineering Prozesses gemäß den Vorgaben von Prof. Becker.
+Willkommen im offiziellen Projekt-Wiki zur Trockenprogrammsteuerung für einen Wäschetrockner. Dieses Wiki dokumentiert alle relevanten Phasen und Artefakte des Software Engineering Prozesses.
 
 ---
 
