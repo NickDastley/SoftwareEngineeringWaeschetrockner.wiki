@@ -8,7 +8,7 @@ Dieser Testplan dokumentiert die vorgesehenen Tests zur Verifikation der funktio
 
 | Test-ID | Requirement-ID | Titel                             | Testtyp     | Status     |
 |---------|------------------|---------------------------------|-------------|------------|
-| TC-001  | REQ-001          | Test der Programmauswahl        | Funktional  | Offen      |
+| TC-001  | REQ-001          | Test der Programmauswahl        | Funktional  | Erledigt      |
 | TC-002  | REQ-002          | Start nur bei geschlossener Tür | Funktional  | Offen      |
 | TC-003  | REQ-003          | Überhitzungsschutztest          | Sicherheit  | Offen      |
 | TC-004  | REQ-004          | Anzeige der Restlaufzeit        | UI/Logik    | Offen      |
