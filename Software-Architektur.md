@@ -3,9 +3,6 @@
 Dieses Dokument beschreibt die Softwarearchitektur der Trockenprogrammsteuerung im Rahmen des Software Engineering Projekts. Es basiert auf den erarbeiteten Requirements und stellt die konzeptionelle Strukturierung des Systems dar.
 
 ---
-![Wäschetrocknungsprogramm_GrobentwurfV2 drawio](https://github.com/user-attachments/assets/6b3cbaff-2e7c-4290-94db-a8a1c4ce478d)
-![Grobentwurf](Wäschetrocknungsprogramm_GrobentwurfV2.png)
-
 ## 1. Komponentenübersicht
 
 Das System ist in folgende Hauptkomponenten unterteilt:
@@ -23,9 +20,8 @@ Das System ist in folgende Hauptkomponenten unterteilt:
 ## 2. Architekturdiagramm
 
 Das folgende Blockdiagramm zeigt die Struktur und Beziehungen zwischen den Komponenten:
-
-![Wäschetrocknungsprogramm_Grobentwurf](https://github.com/user-attachments/assets/36fc368c-f956-4eb1-889c-0125e2ad2596)
-![Grobentwurf](Wäschetrocknungsprogramm_Grobentwurf.png)
+![Wäschetrocknungsprogramm_GrobentwurfV2 drawio](https://github.com/user-attachments/assets/6b3cbaff-2e7c-4290-94db-a8a1c4ce478d)
+![Grobentwurf](Wäschetrocknungsprogramm_GrobentwurfV2.png)
 
 Verbindungen zwischen Komponenten stellen **Abhängigkeiten oder Informationsaustausch** dar. Pfeilrichtungen wurden weggelassen – Beziehungen sind bidirektional interpretierbar, sofern nicht anders spezifiziert.
 
