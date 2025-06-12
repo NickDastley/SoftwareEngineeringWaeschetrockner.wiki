@@ -3,12 +3,8 @@
 Dieses Dokument beschreibt die Softwarearchitektur der Trockenprogrammsteuerung im Rahmen des Software Engineering Projekts. Es basiert auf den erarbeiteten Requirements und stellt die konzeptionelle Strukturierung des Systems dar.
 
 ---
-<<<<<<< HEAD
-![Wäschetrocknungsprogramm_Grobentwurf](https://github.com/user-attachments/assets/36fc368c-f956-4eb1-889c-0125e2ad2596)
+![Wäschetrocknungsprogramm_GrobentwurfV2 drawio](https://github.com/user-attachments/assets/6b3cbaff-2e7c-4290-94db-a8a1c4ce478d)
 ![Grobentwurf](Wäschetrocknungsprogramm_GrobentwurfV2.png)
----
-=======
->>>>>>> 3385563fd4db63b0dd7e8358541393202849c77c
 
 ## 1. Komponentenübersicht
 
