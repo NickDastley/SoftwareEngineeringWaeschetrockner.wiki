@@ -4,7 +4,7 @@ Dieses Dokument beschreibt die Softwarearchitektur der Trockenprogrammsteuerung 
 
 ---
 ![Wäschetrocknungsprogramm_Grobentwurf](https://github.com/user-attachments/assets/36fc368c-f956-4eb1-889c-0125e2ad2596)
-![Grobentwurf](Wäschetrocknungsprogramm_Grobentwurf.png)
+![Grobentwurf](Wäschetrocknungsprogramm_GrobentwurfV2.png)
 ---
 
 ## 1. Komponentenübersicht
@@ -15,8 +15,8 @@ Das System ist in folgende Hauptkomponenten unterteilt:
 - **Controller**: Vermittelt zwischen UI und Programmlogik, verarbeitet Benutzerinteraktionen
 - **Programmlogik**: Steuert den Ablauf der Trockenprogramme, inklusive Phasen und Zeitsteuerung
 - **Zustandsverwaltung**: Hält aktuellen Zustand des Systems (z. B. laufend, pausiert, Restzeit, Sensorwerte)
-- **Simulation**: Modelliert das physikalische Verhalten des Trockners (z. B. Feuchteverlauf, Temperatur)
-- **Sensorik**: Liefert Messdaten (Feuchtigkeit, Temperatur), simuliert durch das Simulationsmodul
+- **Simulation**: Modelliert das physikalische Verhalten des Trockners (z. B. Feuchteverlauf, Temperatur) und liefert simulierte Sensorwerte (Feuchtigkeit, Temperatur)
+- **Sensorik**: (Wurde mit Simulation verschmolzen)
 - **Sicherheitsmodul**: Prüft sicherheitsrelevante Bedingungen (z. B. Türstatus, Überhitzung)
 
 ---
@@ -38,7 +38,7 @@ Verbindungen zwischen Komponenten stellen **Abhängigkeiten oder Informationsaus
 - Setzen von Laufzeit, Status, Fehlerzuständen
 
 ### Programmlogik ↔ Sensorik
-- Abfragen von Feuchte- und Temperaturwerten
+- (Fällt weg, da Sensorik in Simulation integriert wurde, siehe Änderungen unten)
 
 ### Programmlogik ↔ Sicherheitsmodul
 - Anfragen zur Betriebserlaubnis unter aktuellen Bedingungen
@@ -101,3 +101,6 @@ Es wird eine **modulare komponentenbasierte Architektur mit Schichtentrennung** 
 ## 9. Fazit
 
 Die Architektur ist modular, nachvollziehbar und klar strukturiert. Sie bildet die Grundlage für die nächste Phase: das Softwaredesign, in dem Klassen und Abläufe detailliert spezifiziert werden.
+
+## Änderungen
+- **2025-06-12**: Sensorik-Modul entfernt. Die Funktionalität wurde vollständig in das Simulationsmodul integriert.
