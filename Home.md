@@ -4,17 +4,6 @@ Willkommen im offiziellen Projekt-Wiki zur Trockenprogrammsteuerung für einen W
 
 ---
 
-## 📁 Dokumentation
-
-| Bereich                   | Beschreibung                                                                 |
-|---------------------------|------------------------------------------------------------------------------|
-| [Anforderungen](Anforderungen.md)         | Enthält funktionale und nicht-funktionale Anforderungen mit Statusübersicht    |
-| [Traceability Matrix](Traceability%20Matrix.md) | Verfolgbarkeit der Anforderungen zu Tests, Code und Architektur               |
-| [Software-Architektur](Software-Architektur.md) | Komponentenstruktur, Technologieentscheidungen und Schnittstellenbeschreibung |
-| [Testplan](Testplan.md)                   | Teststrategie, Testfälle und Zuordnung zu Anforderungen                       |
-
----
-
 ## 🔁 Vorgehensmodell
 
 Es wird ein iteratives Modell (agil) verfolgt. In mindestens drei Iterationen wird lauffähige Software erstellt, getestet und verbessert. Die Traceability wird dabei durchgehend sichergestellt.
