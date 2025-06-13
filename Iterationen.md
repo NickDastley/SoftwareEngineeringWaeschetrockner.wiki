@@ -17,7 +17,7 @@ Dieses Dokument dokumentiert die iterative Entwicklung der Trockenprogrammsteuer
 ## Iteration 1: UI-Prototyp
 
 **Zeitraum:** 23.05.2025  
-**Status:** Abgeschlossen vor 3 Wochen  
+**Status:** Abgeschlossen  
 **Version:** v0.1
 
 ### Implementierte Features:
@@ -38,7 +38,7 @@ Die erste Iteration lieferte einen funktionsfähigen UI-Prototypen, der die grun
 ## Iteration 2: Vollständige Implementierung
 
 **Zeitraum:** 24.05 - 13.06.2025  
-**Status:** Heute abgeschlossen  
+**Status:** Abgeschlossen  
 **Version:** v0.2
 
 ### Implementierte Requirements:
@@ -63,7 +63,7 @@ Die zweite Iteration lieferte eine vollständige Implementation aller geplanten 
 ## Iteration 3: Feinschliff
 
 **Zeitraum:** 14.06 - 20.06.2025  
-**Status:** Geplant  
+**Status:** Geplant
 **Version:** v1.0 (geplant)
 
 ### Geplante Aktivitäten:
