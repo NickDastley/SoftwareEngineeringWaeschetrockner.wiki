@@ -4,13 +4,13 @@ Diese Matrix stellt die Nachverfolgbarkeit der Anforderungen zu den entsprechend
 
 ---
 
-| Requirement-ID | Beschreibung                   | Code-Referenz | Test-ID | Status | Version |
-| -------------- | ------------------------------ | ------------- | ------- | ------ | ------- |
-| REQ-001        | Programmauswahl                | ProgramSelectionScene.java | TC-001  | Erledigt  | v0.1    |
-| REQ-002        | Start- und Stop-Logik          |               | TC-002  | Offen  | v0.1    |
-| REQ-003        | Überhitzungsschutz             |               | TC-003  | Offen  | v0.1    |
-| REQ-004        | Anzeige Restlaufzeit           |               | TC-004  | Offen  | v0.1    |
-| REQ-006        | Programmabbruch durch Benutzer |               | TC-006  | Offen  | v0.1    |
+| Requirement-ID | Beschreibung                   | Code-Referenz                                             | Test-ID | Status   | Version |
+| -------------- | ------------------------------ | --------------------------------------------------------- | ------- | -------- | ------- |
+| REQ-001        | Programmauswahl                | [clothdryer/scenes/ProgramSelectionScene.java](src/main/java/clothdryer/scenes/ProgramSelectionScene.java) | TC-001  | Erledigt | v0.1    |
+| REQ-002        | Start- und Stop-Logik          | [clothdryer/ProgramManager.java](src/main/java/clothdryer/ProgramManager.java), [clothdryer/DryerSimulation.java](src/main/java/clothdryer/DryerSimulation.java) | TC-002  | Erledigt | v0.1    |
+| REQ-003        | Überhitzungsschutz             | [clothdryer/SafetyModule.java](src/main/java/clothdryer/SafetyModule.java), [clothdryer/DryerSimulation.java](src/main/java/clothdryer/DryerSimulation.java) | TC-003  | Erledigt | v0.1    |
+| REQ-004        | Anzeige Restlaufzeit           | [clothdryer/scenes/RunningScene.java](src/main/java/clothdryer/scenes/RunningScene.java), [clothdryer/DryerSimulation.java](src/main/java/clothdryer/DryerSimulation.java) | TC-004  | Erledigt | v0.1    |
+| REQ-006        | Programmabbruch durch Benutzer | [clothdryer/scenes/RunningScene.java](src/main/java/clothdryer/scenes/RunningScene.java) | TC-006  | Erledigt | v0.1    |
 
 ---
 

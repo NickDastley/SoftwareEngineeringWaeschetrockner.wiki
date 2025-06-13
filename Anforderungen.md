@@ -6,17 +6,17 @@ Dieses Dokument beschreibt die funktionalen und nicht-funktionalen Anforderungen
 
 ## Übersicht
 
-| ID       | Titel                           | Typ              | Priorität | Status     |
-|----------|---------------------------------|------------------|-----------|------------|
-| REQ-001  | Programmauswahl                 | Funktional       | Muss      | Offen      |
-| REQ-002  | Start- und Stop-Logik           | Funktional       | Muss      | Offen      |
-| REQ-003  | Überhitzungsschutz              | Nicht-Funktional | Muss      | Offen      |
-| REQ-004  | Anzeige Restlaufzeit            | Funktional       | Soll      | Offen      |
-| REQ-005  | Feuchtesensorintegration        | Funktional       | Soll      | Offen      |
-| REQ-006  | Programmabbruch durch Benutzer  | Funktional 	    | Soll	    | Offen      |
-| REQ-007  | Zeitplan                        | Funktional       | Muss      | Offen      |
-| REQ-008  | Iterative Vorgehensweise        | Nicht-Funktional | Muss      | Offen      |
-| REQ-009  | Traceability		             | Nicht-Funktional | Soll      | Offen      |
+| ID       | Titel                           | Typ              | Priorität |
+|----------|---------------------------------|------------------|-----------|
+| REQ-001  | Programmauswahl                 | Funktional       | Muss      |
+| REQ-002  | Start- und Stop-Logik           | Funktional       | Muss      |
+| REQ-003  | Überhitzungsschutz              | Nicht-Funktional | Muss      |
+| REQ-004  | Anzeige Restlaufzeit            | Funktional       | Soll      |
+| REQ-005  | Feuchtesensorintegration        | Funktional       | Soll      |
+| REQ-006  | Programmabbruch durch Benutzer  | Funktional 	    | Soll  |
+| REQ-007  | Zeitplan                        | Funktional       | Muss      |
+| REQ-008  | Iterative Vorgehensweise        | Nicht-Funktional | Muss      |
+| REQ-009  | Traceability		             | Nicht-Funktional | Soll      |
 ---
 
 ## Anforderungen im Detail
