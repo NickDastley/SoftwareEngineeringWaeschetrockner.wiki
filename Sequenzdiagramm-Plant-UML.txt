@@ -1,0 +1,74 @@
+@startuml
+title Ablauf: Start eines Trockenprogramms im Wäschetrockner
+
+actor Benutzer
+participant Main
+participant ProgramSelectionScene
+participant RunningScene
+participant ProgramManager
+participant DryerSimulation
+participant DryerState
+participant SafetyModule
+
+== Programmstart ==
+Benutzer -> Main : Anwendung starten
+Main -> ProgramManager : new ProgramManager()
+Main -> ProgramManager : Thread starten (run())
+Main -> ProgramSelectionScene : new ProgramSelectionScene(stage, programManager)
+Main -> ProgramSelectionScene : getScene()
+Main -> Benutzer : GUI anzeigen
+
+== Programmauswahl ==
+Benutzer -> ProgramSelectionScene : Klick auf "Baumwolle"
+ProgramSelectionScene -> RunningScene : new RunningScene(stage, "cotton", programManager)
+RunningScene -> ProgramManager : startProgram("cotton")
+ProgramManager -> DryerSimulation : startProgram("cotton")
+DryerSimulation -> SafetyModule : isOperationAllowed()
+SafetyModule -> DryerState : isDoorClosed()
+SafetyModule --> DryerSimulation : Rückgabe (true)
+DryerSimulation -> DryerState : setProgramName("cotton")
+DryerSimulation -> DryerState : setStatus(RUNNING)
+DryerSimulation -> SafetyModule : updateDoorLock()
+SafetyModule -> DryerState : setDoorLocked(true)
+DryerSimulation -> DryerState : logEvent(INFO, "cotton program started")
+
+== Simulation läuft ==
+loop periodisch (z.B. alle 1 Sekunde)
+    ProgramManager -> DryerSimulation : updateState(elapsedTimeMs)
+    DryerSimulation -> DryerState : getStatus()
+    DryerSimulation -> DryerState : getTemperature()
+    DryerSimulation -> DryerState : setTemperature(...)
+    DryerSimulation -> DryerState : getHumidity()
+    DryerSimulation -> DryerState : setHumidity(...)
+    DryerSimulation -> DryerState : setRemainingSeconds(...)
+    DryerSimulation -> SafetyModule : isOverheating()
+    alt Überhitzung
+        SafetyModule -> DryerState : setStatus(ERROR)
+        SafetyModule -> DryerState : setError(...)
+    end
+    DryerSimulation -> SafetyModule : updateDoorLock()
+    SafetyModule -> DryerState : setDoorLocked(...)
+end
+
+== Programmende ==
+alt Programm fertig (Feuchte <= Ziel oder Zeit abgelaufen)
+    DryerSimulation -> DryerState : setStatus(COOLING)
+    DryerSimulation -> SafetyModule : updateDoorLock()
+    SafetyModule -> DryerState : setDoorLocked(...)
+end
+
+== Tür öffnen nach Abkühlen ==
+Benutzer -> ProgramSelectionScene : Klick auf "Tür öffnen"
+ProgramSelectionScene -> ProgramManager : tryOpenDoor()
+ProgramManager -> DryerSimulation : tryOpenDoor()
+DryerSimulation -> SafetyModule : tryOpenDoor()
+SafetyModule -> DryerState : isDoorLocked()
+alt Tür verriegelt
+    SafetyModule -> DryerState : logEvent(WARNING, ...)
+else Temperatur sicher
+    SafetyModule -> DryerState : setDoorClosed(false)
+    SafetyModule -> DryerState : setStatus(DOOR_OPEN)
+    SafetyModule -> DryerState : logEvent(INFO, "Door opened")
+end
+
+@enduml

@@ -1,0 +1,168 @@
+@startuml
+package clothdryer {
+
+class Main {
+    - ProgramManager programManager
+    + void start(Stage stage)
+    + static void main(String[] args)
+}
+
+class ProgramManager {
+    - DryerState state
+    - DryerSimulation simulation
+    - long lastUpdateTime
+    - SafetyModule safetyModule
+    + ProgramManager()
+    + void startProgram(String programName)
+    + void stopProgram()
+    + DryerState getState()
+    + void run()
+    + boolean tryOpenDoor()
+    + void closeDoor()
+    + boolean isDoorLocked()
+    + boolean isDoorClosed()
+    + boolean loadNewLaundry()
+}
+
+class DryerSimulation {
+    - DryerState dryerState
+    - SafetyModule safetyModule
+    - boolean heatingActive
+    - double humidityDecreaseRate
+    - double targetTemperature
+    - int initialTimeForProgram
+    + DryerSimulation(DryerState, SafetyModule)
+    + void startProgram(String)
+    + void stopProgram()
+    + void updateState(int)
+    + boolean tryOpenDoor()
+    + void closeDoor()
+    + boolean isDoorLocked()
+    + boolean isDoorClosed()
+    + boolean isSafeToOpen()
+    + boolean isHeatingActive()
+    + void setHeatingActive(boolean)
+    + void setHumidityDecreaseRate(double)
+    + void loadNewLaundry()
+}
+
+class DryerState {
+    - String programName
+    - ProgramStatus status
+    - int remainingSeconds
+    - double temperature
+    - double humidity
+    - boolean doorClosed
+    - boolean doorLocked
+    - String currentError
+    - List<DryerEvent> eventHistory
+    + DryerState()
+    + String getProgramName()
+    + void setProgramName(String)
+    + ProgramStatus getStatus()
+    + void setStatus(ProgramStatus)
+    + int getRemainingSeconds()
+    + void setRemainingSeconds(int)
+    + double getTemperature()
+    + void setTemperature(double)
+    + double getHumidity()
+    + void setHumidity(double)
+    + boolean isDoorClosed()
+    + void setDoorClosed(boolean)
+    + void setDoorLocked(boolean)
+    + boolean isDoorLocked()
+    + String getError()
+    + void setError(String)
+    + void clearError()
+    + void logEvent(EventType, String)
+    + List<DryerEvent> getEventHistory()
+    + List<DryerEvent> getRecentEvents(int)
+}
+
+class SafetyModule {
+    - DryerState dryerState
+    + SafetyModule(DryerState)
+    + boolean isOperationAllowed()
+    + void updateDoorLock()
+    + boolean tryOpenDoor()
+    + void closeDoor()
+    + boolean isSafeToOpen()
+    + boolean isOverheating()
+}
+
+class DryerEvent {
+    - EventType type
+    - String message
+    - LocalDateTime timestamp
+    + DryerEvent(EventType, String)
+    + EventType getType()
+    + String getMessage()
+    + LocalDateTime getTimestamp()
+    + String toString()
+}
+
+enum ProgramStatus {
+    IDLE
+    RUNNING
+    COOLING
+    ERROR
+    DOOR_OPEN
+}
+
+enum EventType {
+    INFO
+    WARNING
+    ERROR
+}
+
+}
+
+package clothdryer.scenes {
+
+class ProgramSelectionScene {
+    - Stage stage
+    - ProgramManager programManager
+    - Label doorStatusLabel
+    - Button doorButton
+    - Button cottonButton
+    - Button syntheticButton
+    - Button woolButton
+    - Button loadLaundryButton
+    - Timeline updateTimeline
+    - Label statusLabel
+    - Label tempLabel
+    - Label humidityLabel
+    + ProgramSelectionScene(Stage, ProgramManager)
+    + Scene getScene()
+}
+
+class RunningScene {
+    - Stage stage
+    - String programName
+    - ProgramManager programManager
+    - Timeline updateTimeline
+    + RunningScene(Stage, String, ProgramManager)
+    + Scene getScene()
+}
+
+}
+
+' Beziehungen
+Main --> ProgramManager
+ProgramManager --> DryerState
+ProgramManager --> DryerSimulation
+ProgramManager --> SafetyModule
+DryerSimulation --> DryerState
+DryerSimulation --> SafetyModule
+SafetyModule --> DryerState
+DryerState --> DryerEvent
+DryerState --> ProgramStatus
+DryerState --> EventType
+DryerEvent --> EventType
+
+ProgramSelectionScene --> ProgramManager
+ProgramSelectionScene --> DryerState
+RunningScene --> ProgramManager
+RunningScene --> DryerState
+
+@enduml
