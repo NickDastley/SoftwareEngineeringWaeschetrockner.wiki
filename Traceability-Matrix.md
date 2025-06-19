@@ -1,31 +1,39 @@
-# Traceability Matrix – Trockenprogrammsteuerung
+# Traceability-Matrix – Wäschetrockner v1.0
 
-Diese Matrix stellt die Nachverfolgbarkeit der Anforderungen zu den entsprechenden Implementierungen und Testfällen sicher.
+Diese Matrix stellt die Rückverfolgbarkeit zwischen den Anforderungen, den implementierenden Klassen und den zugehörigen Testfällen her.  
+Die relevanten Dateien und Klassen sind als Klartext aufgeführt.
+
+| ID      | Anforderung / Testfall                                  | Implementierende Klasse(n) / Datei(en)                                                                                                   | Test(s) / Datei(en)                                                                                 | Status      |
+|---------|--------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|-------------|
+| REQ-001 | Programmauswahl über GUI                               | ProgramSelectionScene, RunningScene, ProgramManager, Main                                          | ProgramSelectionSceneTest                                     | ✔️ Abgedeckt |
+| REQ-002 | Sicherheit: Start nur bei geschlossener Tür            | SafetyModule, ProgramManager, DryerSimulation, ProgramSelectionScene                               | SafetyModuleTest, DryerSimulationTest                         | ✔️ Abgedeckt |
+| REQ-003 | Überhitzungsschutz                                     | SafetyModule, DryerSimulation, DryerState                                                          | SafetyModuleTest, DryerSimulationTest                         | ✔️ Abgedeckt |
+| REQ-004 | Anzeige Restlaufzeit, Status, Temperatur, Feuchte      | RunningScene, DryerState, DryerSimulation                                                          | RunningSceneTest, DryerSimulationTest                         | ✔️ Abgedeckt |
+| REQ-005 | Feuchtesensorintegration, dynamische Restlaufzeit      | DryerSimulation, DryerState                                                                        | DryerSimulationTest                                           | ✔️ Abgedeckt |
+| REQ-006 | Programmabbruch durch Benutzer                         | RunningScene, ProgramManager, DryerSimulation                                                      | RunningSceneTest, DryerSimulationTest                         | ✔️ Abgedeckt |
+| REQ-009 | Logging aller wichtigen Ereignisse                     | DryerState, SafetyModule, DryerSimulation                                                          | DryerStateTest, SafetyModuleTest                              | ✔️ Abgedeckt |
+| REQ-010 | Neue Wäsche nach Programmende einlegen                 | ProgramManager, DryerSimulation, ProgramSelectionScene                                             | DryerSimulationTest, ProgramSelectionSceneTest                | ✔️ Abgedeckt |
+| REQ-011 | Traceability/Logger                                    | DryerState                                                                                         | DryerStateTest                                                | ✔️ Abgedeckt |
+| REQ-012 | Abkühlfunktion, Türöffnung erst unter 40°C             | SafetyModule, DryerSimulation, ProgramManager, ProgramSelectionScene                               | SafetyModuleTest, DryerSimulationTest                         | ✔️ Abgedeckt |
+| TC-001  | Programmauswahl                                        | ProgramSelectionScene, DryerSimulation                                                             | ProgramSelectionSceneTest, DryerSimulationTest                | ✔️ Bestanden |
+| TC-002  | Start-/Stop-Logik, Türverriegelung                     | SafetyModule, DryerSimulation                                                                      | SafetyModuleTest, DryerSimulationTest                         | ✔️ Bestanden |
+| TC-003  | Überhitzungsschutz                                     | SafetyModule, DryerSimulation                                                                      | SafetyModuleTest, DryerSimulationTest                         | ✔️ Bestanden |
+| TC-004  | Anzeige Restlaufzeit                                   | DryerSimulation, RunningScene                                                                      | DryerSimulationTest, RunningSceneTest                         | ✔️ Bestanden |
+| TC-005  | Feuchtesensorintegration                               | DryerSimulation                                                                                    | DryerSimulationTest                                           | ✔️ Bestanden |
+| TC-006  | Programmabbruch durch Benutzer                         | RunningScene                                                                                       | RunningSceneTest                                              | ✔️ Bestanden |
+| TC-007  | Neue Wäsche einlegen                                   | DryerSimulation, ProgramSelectionScene                                                             | DryerSimulationTest, ProgramSelectionSceneTest                | ✔️ Bestanden |
+| TC-009  | Abkühlfunktion, Türöffnung erst unter 40°C             | SafetyModule, DryerSimulation                                                                      | SafetyModuleTest, DryerSimulationTest                         | ✔️ Bestanden |
 
 ---
 
-| Requirement-ID | Beschreibung                   | Code-Referenz                                             | Test-ID | Status   | Version |
-| -------------- | ------------------------------ | --------------------------------------------------------- | ------- | -------- | ------- |
-| REQ-001        | Programmauswahl                | [clothdryer/scenes/ProgramSelectionScene.java](src/main/java/clothdryer/scenes/ProgramSelectionScene.java) | TC-001  | Erledigt | v0.2    |
-| REQ-002        | Start- und Stop-Logik          | [clothdryer/ProgramManager.java](src/main/java/clothdryer/ProgramManager.java), [clothdryer/DryerSimulation.java](src/main/java/clothdryer/DryerSimulation.java) | TC-002  | Erledigt | v0.2    |
-| REQ-003        | Überhitzungsschutz             | [clothdryer/SafetyModule.java](src/main/java/clothdryer/SafetyModule.java), [clothdryer/DryerSimulation.java](src/main/java/clothdryer/DryerSimulation.java) | TC-003  | Erledigt | v0.2    |
-| REQ-004        | Anzeige Restlaufzeit           | [clothdryer/scenes/RunningScene.java](src/main/java/clothdryer/scenes/RunningScene.java), [clothdryer/DryerSimulation.java](src/main/java/clothdryer/DryerSimulation.java) | TC-004  | In Arbeit | v0.2    |
-| REQ-005        | Feuchtesensorintegration       | - | TC-005  | Offen | -      |
-| REQ-006        | Programmabbruch durch Benutzer | [clothdryer/scenes/RunningScene.java](src/main/java/clothdryer/scenes/RunningScene.java) | TC-006  | Erledigt | v0.2    |
-| REQ-007        | Zeitplan                       | - | -       | In Arbeit | -      |
-| REQ-008        | Iterative Vorgehensweise       | [Iterationen.md](/home/nico/dev/SoftwareEngineeringWaeschetrockner.wiki/Iterationen.md) | -       | In Arbeit | v0.2    |
-| REQ-009        | Traceability                   | [Traceability-Matrix.md](/home/nico/dev/SoftwareEngineeringWaeschetrockner.wiki/Traceability-Matrix.md) | -       | Erledigt | v0.2    |
+**Weitere Änderungen und Ergänzungen in Iteration 3:**
+- Logger/Traceability: Einführung von Event-Log und File-Logging in DryerState.
+- Neue Wäsche einlegen: Über ProgramManager.loadNewLaundry() und die GUI kann nach Programmende neue Wäsche geladen werden.
+- Abkühlfunktion: Statuswechsel in COOLING und Türöffnung erst unter SafetyModule.SAFE_DOOR_TEMPERATURE.
+- Türsteuerung: Türöffnung nur bei sicherer Temperatur und nicht verriegelt, Logik gekapselt in SafetyModule.
+- Testbarkeit: JUnit-Tests für alle Kernmodule, siehe Testklassen oben.
 
 ---
 
-## Hinweise zur Pflege
-- Diese Matrix wird nach jeder Iteration aktualisiert.
-- Änderungen an Requirements, Code oder Tests müssen hier eingetragen werden.
-- Version entspricht dem Git-Tag, in dem die Implementierung enthalten ist.
-
----
-
-## Legende
-- **Status:** Offen, In Arbeit, Erledigt
-- **Code-Referenz:** Datei oder Modul, das die Implementierung enthält
-- **Test-ID:** Entspricht der ID im Testplan oder Testfallbeschreibung
+**Hinweis:**  
+Alle Anforderungen und Testfälle sind mit Stand v1.0 vollständig implementiert und getestet.
