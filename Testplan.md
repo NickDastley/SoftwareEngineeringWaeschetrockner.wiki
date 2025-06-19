@@ -134,6 +134,26 @@ Dieser Testplan dokumentiert die vorgesehenen Tests zur Verifikation der funktio
 
 ---
 
+### TC-007: Zurücksetzen der Simulationswerte
+
+**Beschreibung:** Test des zurücksetzens der Simulationswerte nach Programmdurchlauf
+**Vorbedingung:** Ein Programm vorher abgeschlossen
+**Testschritte:**
+1. Programm starten
+2. Programm abschließen
+3. Neues Programm starten
+
+**Erwartetes Ergebnis:**
+- Programm startet
+- UI Sensorwerte sind wieder in Ausgangssituation
+
+**Grund:** Fehler entdeckt in Iteration 3
+
+**Status:** Offen  
+**Bemerkungen:** 
+
+---
+
 ## Teststrategie für Iteration 3
 
 Für die finale Iteration sind folgende Testaktivitäten geplant:
@@ -142,7 +162,6 @@ Für die finale Iteration sind folgende Testaktivitäten geplant:
 2. **Implementierung von TC-005:** Sobald die Feuchtesensorintegration abgeschlossen ist
 3. **Integrationstests:** Überprüfung des Zusammenspiels aller Komponenten
 4. **Usability-Tests:** Bewertung der Benutzerfreundlichkeit
-5. **Stresstest:** Prüfung des Systems unter hoher Last oder ungünstigen Bedingungen
 
 ---
 
@@ -162,4 +181,4 @@ Für die finale Iteration sind folgende Testaktivitäten geplant:
 
 ---
 
-Letzte Aktualisierung: 13.06.2025 (Ende Iteration 2)
+Letzte Aktualisierung: 19.06.2025 (Iteration 3)
