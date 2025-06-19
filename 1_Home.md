@@ -5,6 +5,17 @@ Dieses Projekt entstand im Rahmen eines Software-Engineering-Prozesses und dokum
 
 ---
 
+## Voraussetzungen
+
+- **Java-Laufzeitumgebung:**  
+  Es wird **OpenJDK 17** benötigt.  
+  Installation auf Debian-basierten Systemen:
+  ```
+  sudo apt install openjdk-17-jdk
+  ```
+
+---
+
 ## Überblick
 
 - **Technologien:**  
