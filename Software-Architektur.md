@@ -33,13 +33,19 @@ Die Anwendung ist als JavaFX-Desktopanwendung realisiert und folgt einer klaren 
 
 ---
 
-## 2. Architekturdiagramm
+## 2. Erster Grobentwurf der Architektur
 
 Das folgende Blockdiagramm zeigt die Struktur und Beziehungen zwischen den Komponenten:
 ![Wäschetrocknungsprogramm_GrobentwurfV2 drawio](https://github.com/user-attachments/assets/6b3cbaff-2e7c-4290-94db-a8a1c4ce478d)
 ![Grobentwurf](Wäschetrocknungsprogramm_GrobentwurfV2.png)
 
 Verbindungen zwischen Komponenten stellen **Abhängigkeiten oder Informationsaustausch** dar. Pfeilrichtungen wurden weggelassen – Beziehungen sind bidirektional interpretierbar, sofern nicht anders spezifiziert.
+
+## 3. Endgültige Software-Architektur
+### Klassendiagramm
+![Klassendiagramm-Plant-UML](https://github.com/user-attachments/assets/12b4a91d-55bc-49c7-a713-a5a9e7061f1e)
+### Sequenzdiagramm
+![Sequenzdiagramm-Plant-UML](https://github.com/user-attachments/assets/cd16fafb-b167-40c9-89e1-67ff59eaaecf)
 
 ---
 
