@@ -49,8 +49,4 @@ Der Einsatz von KI-Tools für Dokumentation, Testfallerstellung und Code-Reviews
 
 ---
 
-## Zusammenfassung
-
-Das Projekt hat gezeigt, wie wichtig Testabdeckung, Architekturplanung und iterative Entwicklung für die Qualität und Wartbarkeit einer Software sind. Die Erfahrungen aus diesem Projekt werden in zukünftigen Softwareprojekten einfließen und helfen, typische Fehler und Mehraufwände zu vermeiden.
-
 > **Letzte Aktualisierung:** 19.06.2025
