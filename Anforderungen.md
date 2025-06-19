@@ -40,8 +40,8 @@ Dieses Dokument beschreibt die funktionalen und nicht-funktionalen Anforderungen
 #### REQ-002: Start- und Stop-Logik
 **Typ:** Funktional  
 **Priorität:** Muss  
-**Beschreibung:** Das System muss einen Programmstart nur bei geschlossener Tür erlauben. Bei Türöffnung während des Betriebs muss das Programm gestoppt werden.  
-**Akzeptanzkriterium:** Programm lässt sich nur bei geschlossener Tür starten. Bei Türöffnung während des Betriebs wird das Programm pausiert oder gestoppt.
+**Beschreibung:** Das System muss einen Programmstart nur bei geschlossener Tür erlauben. Türöffnung während des Betriebs ist nicht erlaubt.
+**Akzeptanzkriterium:** Programm lässt sich nur bei geschlossener Tür starten. Tür soll erst geöffnet werden können, wenn ein sicherer Zustand erreicht ist.
 
 #### REQ-006: Programmabbruch durch Benutzer
 **Typ:** Funktional  
