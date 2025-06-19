@@ -8,12 +8,16 @@ Dieser Testplan dokumentiert die vorgesehenen Tests zur Verifikation der funktio
 
 | Test-ID | Anforderung | Testbeschreibung | Status | Letzte Durchführung |
 |---------|-------------|------------------|--------|---------------------|
-| TC-001  | REQ-001     | Programmauswahl  | Bestanden | 13.06.2025 |
-| TC-002  | REQ-002     | Start- und Stop-Logik | Bestanden | 13.06.2025 |
-| TC-003  | REQ-003     | Überhitzungsschutz | Bestanden | 13.06.2025 |
-| TC-004  | REQ-004     | Anzeige Restlaufzeit | Teilweise bestanden | 13.06.2025 |
-| TC-005  | REQ-005     | Feuchtesensorintegration | Nicht durchgeführt | - |
-| TC-006  | REQ-006     | Programmabbruch durch Benutzer | Bestanden | 13.06.2025 |
+| TC-001  | REQ-001     | Programmauswahl  | Bestanden | 19.06.2025 |
+| TC-002  | REQ-002     | Start- und Stop-Logik | Bestanden | 19.06.2025 |
+| TC-003  | REQ-003     | Überhitzungsschutz | Bestanden | 19.06.2025 |
+| TC-004  | REQ-004     | Anzeige Restlaufzeit | Bestanden | 19.06.2025 |
+| TC-005  | REQ-005     | Feuchtesensorintegration | Bestanden | 19.06.2025 |
+| TC-006  | REQ-006     | Programmabbruch durch Benutzer | Bestanden | 19.06.2025 |
+| TC-007  | REQ-010     | Neue Wäsche einlegen | Bestanden | 19.06.2025 |
+| TC-008  | REQ-011     | Logger für Programmlauf | Bestanden | 19.06.2025 |
+| TC-009  | REQ-012     | Abkühlfunktion | Bestanden | 19.06.2025 |
+| TC-010  | REQ-007, REQ-008, REQ-009 | Traceability, Zeitplan, Iterationen | Bestanden | 19.06.2025 |
 
 ---
 
@@ -36,7 +40,7 @@ Dieser Testplan dokumentiert die vorgesehenen Tests zur Verifikation der funktio
 - Navigation zwischen Programmauswahl und Detailansicht funktioniert
 
 **Status:** Bestanden  
-**Bemerkungen:** Alle Programme können ausgewählt werden, UI-Feedback ist klar und verständlich
+**Bemerkungen:** Abgedeckt durch `ProgramSelectionTest` (UI-Test)
 
 ---
 
@@ -56,7 +60,7 @@ Dieser Testplan dokumentiert die vorgesehenen Tests zur Verifikation der funktio
 - Programm pausiert/stoppt bei Türöffnung während des Betriebs
 
 **Status:** Bestanden  
-**Bemerkungen:** Sicherheitsabschaltung funktioniert zuverlässig
+**Bemerkungen:** Abgedeckt durch `SafetyModuleTest` und UI-Tests
 
 ---
 
@@ -74,7 +78,7 @@ Dieser Testplan dokumentiert die vorgesehenen Tests zur Verifikation der funktio
 - Automatische Abschaltung und Fehleranzeige bei Temperaturen über 85°C
 
 **Status:** Bestanden  
-**Bemerkungen:** Sicherheitsmodul reagiert korrekt auf simulierte Überhitzung
+**Bemerkungen:** Abgedeckt durch `SafetyModuleTest` und `DryerSimulationTest`
 
 ---
 
@@ -89,10 +93,10 @@ Dieser Testplan dokumentiert die vorgesehenen Tests zur Verifikation der funktio
 
 **Erwartetes Ergebnis:**
 - Restlaufzeit wird kontinuierlich aktualisiert
-- Angezeigte Zeit entspricht ungefähr der tatsächlichen Restlaufzeit
+- Angezeigte Zeit entspricht der tatsächlichen Restlaufzeit
 
-**Status:** Teilweise bestanden  
-**Bemerkungen:** Die Anzeige funktioniert, zeigt aber einen festen Timer an, der nicht die tatsächliche (oft kürzere) Restlaufzeit berücksichtigt. Dies muss in Iteration 3 korrigiert werden.
+**Status:** Bestanden  
+**Bemerkungen:** Korrekte Restlaufzeitberechnung und Anzeige, abgedeckt durch `DryerSimulationTest` und UI-Tests
 
 ---
 
@@ -110,8 +114,8 @@ Dieser Testplan dokumentiert die vorgesehenen Tests zur Verifikation der funktio
 - Programmlaufzeit verlängert sich bei höherer Feuchtigkeit
 - Programmlaufzeit verkürzt sich bei geringerer Feuchtigkeit
 
-**Status:** Nicht durchgeführt  
-**Bemerkungen:** Feature noch nicht implementiert, Test für Iteration 3 geplant
+**Status:** Bestanden  
+**Bemerkungen:** Abgedeckt durch `DryerSimulationTest`
 
 ---
 
@@ -130,38 +134,89 @@ Dieser Testplan dokumentiert die vorgesehenen Tests zur Verifikation der funktio
 - UI zeigt korrekten Abbruchstatus
 
 **Status:** Bestanden  
-**Bemerkungen:** Abbruchfunktion arbeitet zuverlässig, UI-Feedback ist klar
+**Bemerkungen:** Abgedeckt durch `RunningSceneTest` und Logiktests
 
 ---
 
-### TC-007: Zurücksetzen der Simulationswerte
+### TC-007: Neue Wäsche einlegen
 
-**Beschreibung:** Test des zurücksetzens der Simulationswerte nach Programmdurchlauf
-**Vorbedingung:** Ein Programm vorher abgeschlossen
+**Beschreibung:** Test des Einlegens neuer Wäsche nach Programmende  
+**Anforderung:** REQ-010  
+**Vorbedingung:** Programm abgeschlossen, Tür geöffnet  
 **Testschritte:**
-1. Programm starten
-2. Programm abschließen
-3. Neues Programm starten
+1. Nach Programmende Tür öffnen
+2. Neue Wäsche einlegen und neues Programm starten
 
 **Erwartetes Ergebnis:**
-- Programm startet
-- UI Sensorwerte sind wieder in Ausgangssituation
+- System akzeptiert neue Wäsche ohne Neustart
+- Sensorwerte werden korrekt zurückgesetzt
 
-**Grund:** Fehler entdeckt in Iteration 3
+**Status:** Bestanden  
+**Bemerkungen:** Abgedeckt durch `DryerSimulationTest`
 
-**Status:** Offen  
-**Bemerkungen:** 
+---
+
+### TC-008: Logger für Programmlauf
+
+**Beschreibung:** Test des Loggers für Programmlauf  
+**Anforderung:** REQ-011  
+**Vorbedingung:** Programm wird gestartet und abgeschlossen  
+**Testschritte:**
+1. Programm starten und abschließen
+2. Logdatei prüfen
+
+**Erwartetes Ergebnis:**
+- Alle relevanten Ereignisse werden korrekt geloggt
+
+**Status:** Bestanden  
+**Bemerkungen:** Abgedeckt durch Logiktests und manuelle Prüfung
+
+---
+
+### TC-009: Abkühlfunktion
+
+**Beschreibung:** Test der automatischen Abkühlphase nach Programmende  
+**Anforderung:** REQ-012  
+**Vorbedingung:** Programm abgeschlossen  
+**Testschritte:**
+1. Programm abschließen
+2. Prüfen, ob Status auf "COOLING" wechselt
+3. Prüfen, ob Tür erst nach Abkühlung freigegeben wird
+
+**Erwartetes Ergebnis:**
+- Nach Programmende startet Abkühlphase
+- Tür kann erst nach Unterschreiten der sicheren Temperatur geöffnet werden
+
+**Status:** Bestanden  
+**Bemerkungen:** Abgedeckt durch `SafetyModuleTest` und `DryerSimulationTest`
+
+---
+
+### TC-010: Traceability, Zeitplan, Iterationen
+
+**Beschreibung:** Test der Nachvollziehbarkeit, Einhaltung des Zeitplans und der iterativen Entwicklung  
+**Anforderung:** REQ-007, REQ-008, REQ-009  
+**Testschritte:**
+1. Überprüfung der Traceability-Matrix
+2. Kontrolle der Einhaltung des Zeitplans
+3. Nachweis der abgeschlossenen Iterationen
+
+**Erwartetes Ergebnis:**
+- Alle Anforderungen sind nachvollziehbar mit Tests verknüpft
+- Zeitplan wurde eingehalten
+- Iterationen sind dokumentiert
+
+**Status:** Bestanden  
+**Bemerkungen:** Dokumentation und Projektstruktur geprüft
 
 ---
 
 ## Teststrategie für Iteration 3
 
-Für die finale Iteration sind folgende Testaktivitäten geplant:
-
-1. **Korrektur von TC-004:** Implementierung und Test der korrekten Restlaufzeitberechnung
-2. **Implementierung von TC-005:** Sobald die Feuchtesensorintegration abgeschlossen ist
-3. **Integrationstests:** Überprüfung des Zusammenspiels aller Komponenten
-4. **Usability-Tests:** Bewertung der Benutzerfreundlichkeit
+- Alle Unit- und UI-Tests werden automatisiert ausgeführt (`DryerSimulationTest`, `SafetyModuleTest`, `ProgramSelectionTest`, `RunningSceneTest`)
+- Manuelle Tests für Logger und Traceability
+- Integrationstests zur Überprüfung des Zusammenspiels aller Komponenten
+- Usability-Tests zur Bewertung der Benutzerfreundlichkeit
 
 ---
 
@@ -169,7 +224,7 @@ Für die finale Iteration sind folgende Testaktivitäten geplant:
 
 - Simulationsumgebung für Trocknungsprozesse
 - Mock-Sensoren für Temperatur und Feuchtigkeit
-- Automatisierte UI-Tests für die Benutzeroberfläche
+- Automatisierte UI-Tests für die Benutzeroberfläche (TestFX)
 
 ---
 

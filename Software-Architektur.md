@@ -1,19 +1,35 @@
-# Softwarearchitektur – Trockenprogrammsteuerung
+# Software-Architektur – Trockenprogrammsteuerung
 
-Dieses Dokument beschreibt die Softwarearchitektur der Trockenprogrammsteuerung im Rahmen des Software Engineering Projekts. Es basiert auf den erarbeiteten Requirements und stellt die konzeptionelle Strukturierung des Systems dar.
+Dieses Dokument beschreibt die Architektur der Software zur Steuerung von Trockenprogrammen im Wäschetrockner. Es werden die wichtigsten Komponenten, deren Aufgaben, Schnittstellen und die wichtigsten Änderungen im Verlauf der Entwicklung transparent dokumentiert.
 
 ---
-## 1. Komponentenübersicht
 
-Das System ist in folgende Hauptkomponenten unterteilt:
+## 1. Architekturübersicht
 
-- **UI**: Interaktive Bedienoberfläche für Programmwahl, Start/Stop und Statusanzeige
-- **Controller**: Vermittelt zwischen UI und Programmlogik, verarbeitet Benutzerinteraktionen
-- **Programmlogik**: Steuert den Ablauf der Trockenprogramme, inklusive Phasen und Zeitsteuerung
-- **Zustandsverwaltung**: Hält aktuellen Zustand des Systems (z. B. laufend, pausiert, Restzeit, Sensorwerte)
-- **Simulation**: Modelliert das physikalische Verhalten des Trockners (z. B. Feuchteverlauf, Temperatur) und liefert simulierte Sensorwerte (Feuchtigkeit, Temperatur)
-- **Sensorik**: (Wurde mit Simulation verschmolzen)
-- **Sicherheitsmodul**: Prüft sicherheitsrelevante Bedingungen (z. B. Türstatus, Überhitzung)
+Die Anwendung ist als JavaFX-Desktopanwendung realisiert und folgt einer klaren Trennung zwischen Logik (Simulation, Steuerung, Sicherheit) und Benutzeroberfläche (Scenes). Die Architektur ist modular aufgebaut und unterstützt Erweiterbarkeit sowie Testbarkeit.
+
+### Hauptkomponenten
+
+- **DryerState**  
+  Zentrale Datenhaltung für den aktuellen Zustand des Trockners (Programm, Status, Temperatur, Feuchte, Tür, Fehler, Event-Log).  
+  Enthält Logging-Mechanismus für Traceability (REQ-011).
+
+- **DryerSimulation**  
+  Simuliert den Trocknungsprozess für verschiedene Programme. Steuert Temperatur, Feuchte, Restlaufzeit und interagiert mit dem SafetyModule.  
+  Implementiert die Feuchtesensorintegration und dynamische Restlaufzeit (REQ-005, REQ-004).
+
+- **SafetyModule**  
+  Kapselt alle Sicherheitsfunktionen: Türverriegelung, Überhitzungsschutz, Türöffnung nur bei sicherer Temperatur.  
+  Überwacht und steuert Türstatus und Sicherheitsabschaltungen (REQ-003, REQ-002).
+
+- **ProgramManager**  
+  Koordiniert Simulation und Zustand, steuert das Haupt-Update-Loop im Hintergrundthread.  
+  Schnittstelle zwischen GUI und Simulation.  
+  Implementiert das Nachladen neuer Wäsche (REQ-010).
+
+- **GUI (Scenes)**  
+  - **ProgramSelectionScene**: Auswahl des Programms, Türsteuerung, neue Wäsche einlegen (REQ-001, REQ-010).
+  - **RunningScene**: Anzeige des laufenden Programms, Status, Restlaufzeit, Temperatur, Feuchte, Abbruchmöglichkeit (REQ-004, REQ-006, REQ-012).
 
 ---
 
@@ -27,76 +43,68 @@ Verbindungen zwischen Komponenten stellen **Abhängigkeiten oder Informationsaus
 
 ---
 
-## 3. Schnittstellenbeschreibung
+## 4. Wichtige Architekturentscheidungen & Änderungen
 
-### Programmlogik ↔ Zustandsverwaltung
-- Zugriff auf aktuellen Programmzustand
-- Setzen von Laufzeit, Status, Fehlerzuständen
+### Iteration 2 → 3: Erweiterungen und Änderungen
 
-### Programmlogik ↔ Sensorik
-- (Fällt weg, da Sensorik in Simulation integriert wurde, siehe Änderungen unten)
+- **Logger/Traceability:**  
+  In `DryerState` wurde ein Event-Log und File-Logging eingeführt. Alle wichtigen Ereignisse (Start, Stop, Fehler, Türaktionen) werden protokolliert (REQ-011, REQ-009).
 
-### Programmlogik ↔ Sicherheitsmodul
-- Anfragen zur Betriebserlaubnis unter aktuellen Bedingungen
+- **Neue Wäsche einlegen:**  
+  Über `ProgramManager.loadNewLaundry()` und die GUI kann nach Programmende bei geöffneter Tür neue Wäsche geladen werden. Die Feuchtigkeit wird zurückgesetzt, ein Event geloggt (REQ-010).
 
-### Programmlogik ↔ Simulation
-- Steuerung des Trocknungsszenarios (z. B. Heizen aktivieren)
+- **Abkühlfunktion:**  
+  Nach Programmende wechselt der Status in `COOLING`. Die Tür bleibt verriegelt, bis die Temperatur unter 40°C fällt (`SafetyModule.SAFE_DOOR_TEMPERATURE`). Erst dann kann die Tür geöffnet werden (REQ-012).
 
-### UI ↔ Zustandsverwaltung
-- Anzeige von Restzeit, aktuellem Status, Programmname
+- **Türsteuerung:**  
+  Die Tür kann nur geöffnet werden, wenn sie nicht verriegelt ist und die Temperatur sicher ist. Die Logik ist im `SafetyModule` gekapselt.
 
-### UI ↔ Controller
-- Verarbeitung von Benutzerinteraktionen (Button-Clicks etc.)
-
-### Controller ↔ Programmlogik
-- Benutzerinteraktion ausführen
+- **Testbarkeit:**  
+  Für alle Kernmodule existieren JUnit-Tests, die die Funktionalität und Sicherheitsmechanismen abdecken.
 
 ---
 
-## 4. Systemgrenzen
+## 5. Schnittstellen & Zusammenwirken
 
-- **Innerhalb des Systems**: UI, Controller, Logik, Simulation, Sensorik, Sicherheit, Zustandsverwaltung
-- **Außerhalb**: Benutzer (manuelle Eingabe), reale Hardware (ersetzt durch Simulation)
-
----
-
-## 5. Architekturmuster
-
-Es wird eine **modulare komponentenbasierte Architektur mit Schichtentrennung** verwendet:
-- Präsentationsschicht: UI, Controller
-- Logikschicht: Programmlogik, Sicherheit, Zustand
-- Umgebungsschicht: Sensorik, Simulation
+- **ProgramManager** ist die zentrale Schnittstelle zwischen GUI und Simulation.  
+- **DryerSimulation** und **SafetyModule** arbeiten eng zusammen, um Sicherheit und realistische Simulation zu gewährleisten.  
+- **Scenes** greifen ausschließlich über den ProgramManager auf den Zustand zu.
 
 ---
 
-## 6. Technologiewahl
+## 6. Erweiterbarkeit
 
-| Aspekt            | Technologie    | Begründung                                                                 |
-|-------------------|----------------|---------------------------------------------------------------------------|
-| Sprache           | Java           | Plattformunabhängig, vertraut, gute GUI- und Testbibliotheken             |
-| GUI-Framework     | JavaFX         | Moderne GUI mit FXML, gut strukturierbar, geeignet für Desktop-Anwendungen |
-| Buildsystem       | Gradle         | Flexibles Buildsystem mit guter IDE-Integration                           |
-| Testframework     | JUnit 5        | Standard für Unit- und Modultests                                         |
+Die Architektur erlaubt es, weitere Programme, Sensoren oder Sicherheitsfunktionen modular zu ergänzen. Neue Szenen können einfach hinzugefügt werden, da die Logik klar getrennt ist.
 
 ---
 
-## 7. Testbarkeit und Modularisierung
+## 7. Klassendiagramm (aktualisiert)
 
-- Durch klare Trennung von Logik, UI und Simulation sind Unit-Tests einfach möglich.
-- Simulation erlaubt kontrollierte Testszenarien ohne echte Hardware.
+```mermaid
+classDiagram
+    class Main
+    class ProgramManager
+    class DryerSimulation
+    class DryerState
+    class SafetyModule
+    class ProgramSelectionScene
+    class RunningScene
+
+    Main --> ProgramManager
+    ProgramManager --> DryerSimulation
+    ProgramManager --> DryerState
+    ProgramManager --> SafetyModule
+    ProgramManager --> ProgramSelectionScene
+    ProgramManager --> RunningScene
+    DryerSimulation --> DryerState
+    DryerSimulation --> SafetyModule
+    SafetyModule --> DryerState
+    ProgramSelectionScene --> ProgramManager
+    RunningScene --> ProgramManager
+```
 
 ---
 
-## 8. Erweiterbarkeit
+## 8. Fazit
 
-- Neue Programme, Sensoren oder Sicherheitsregeln können durch modulare Struktur leicht ergänzt werden.
-- UI-Anpassungen betreffen nur Controller und UI, nicht die Logik.
-
----
-
-## 9. Fazit
-
-Die Architektur ist modular, nachvollziehbar und klar strukturiert. Sie bildet die Grundlage für die nächste Phase: das Softwaredesign, in dem Klassen und Abläufe detailliert spezifiziert werden.
-
-## Änderungen
-- **2025-06-12**: Sensorik-Modul entfernt. Die Funktionalität wurde vollständig in das Simulationsmodul integriert.
+Die Architektur ist nach den Prinzipien der Modularität, Nachvollziehbarkeit und Sicherheit gestaltet. Alle Änderungen und Erweiterungen aus Iteration 3 sind nachvollziehbar dokumentiert und im Quellcode sowie in den
