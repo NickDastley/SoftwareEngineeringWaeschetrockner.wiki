@@ -63,13 +63,12 @@ Die zweite Iteration lieferte eine vollständige Implementation aller geplanten 
 ## Iteration 3: Feinschliff
 
 **Zeitraum:** 14.06 - 20.06.2025  
-**Status:** Geplant
+**Status:** In Arbeit
 **Version:** v1.0 (geplant)
 
 ### Geplante Aktivitäten:
 - Optimierung der Benutzeroberfläche und Benutzererfahrung
 - Umfassende Tests und Fehlerbehebung
-- Performance-Optimierungen
 - Finalisierung der Dokumentation
 - Vorbereitung für die Auslieferung gemäß REQ-007
 
