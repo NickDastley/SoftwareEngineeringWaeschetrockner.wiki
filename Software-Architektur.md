@@ -84,33 +84,6 @@ Die Architektur erlaubt es, weitere Programme, Sensoren oder Sicherheitsfunktion
 
 ---
 
-## 7. Klassendiagramm (aktualisiert)
-
-```mermaid
-classDiagram
-    class Main
-    class ProgramManager
-    class DryerSimulation
-    class DryerState
-    class SafetyModule
-    class ProgramSelectionScene
-    class RunningScene
-
-    Main --> ProgramManager
-    ProgramManager --> DryerSimulation
-    ProgramManager --> DryerState
-    ProgramManager --> SafetyModule
-    ProgramManager --> ProgramSelectionScene
-    ProgramManager --> RunningScene
-    DryerSimulation --> DryerState
-    DryerSimulation --> SafetyModule
-    SafetyModule --> DryerState
-    ProgramSelectionScene --> ProgramManager
-    RunningScene --> ProgramManager
-```
-
----
-
-## 8. Fazit
+## 7. Fazit
 
 Die Architektur ist nach den Prinzipien der Modularität, Nachvollziehbarkeit und Sicherheit gestaltet. Alle Änderungen und Erweiterungen aus Iteration 3 sind nachvollziehbar dokumentiert und im Quellcode sowie in den
